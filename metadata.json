@@ -1,0 +1,6 @@
+{
+  "name": "Awet ገበያ",
+  "description": "Manage supermarket stock inventory, incoming deliveries, daily sales, and store income in a cloud database.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

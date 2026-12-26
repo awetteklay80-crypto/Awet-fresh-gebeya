@@ -1,0 +1,223 @@
+{
+  "entities": {
+    "StoreProfile": {
+      "title": "StoreProfile",
+      "description": "Per-user supermarket store settings and preferences",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "storeName": { "type": "string" },
+        "currencyCode": { "type": "string" },
+        "currencySymbol": { "type": "string" },
+        "taxRatePercent": { "type": "number" },
+        "defaultLowStock": { "type": "integer" },
+        "managerName": { "type": "string" },
+        "pinEnabled": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "storeName", "currencyCode", "currencySymbol", "taxRatePercent", "defaultLowStock", "managerName", "pinEnabled", "createdAt", "updatedAt"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Admin inventory product item with full specifications and optional compressed image",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "sku": { "type": "string" },
+        "category": { "type": "string", "enum": ["PRODUCE", "DAIRY", "BAKERY", "BEVERAGES", "PANTRY", "SNACKS", "HOUSEHOLD", "FROZEN", "PERSONAL_CARE", "ELECTRONICS", "FASHION", "OTHER"] },
+        "unit": { "type": "string" },
+        "costPrice": { "type": "number" },
+        "sellPrice": { "type": "number" },
+        "stockQty": { "type": "integer" },
+        "reorderLevel": { "type": "integer" },
+        "supplierName": { "type": "string" },
+        "productType": { "type": "string" },
+        "brand": { "type": "string" },
+        "origin": { "type": "string" },
+        "description": { "type": "string" },
+        "specifications": { "type": "string" },
+        "wholesalePrice": { "type": "number" },
+        "minOrderQty": { "type": "integer" },
+        "imageUrl": { "type": "string" },
+        "published": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "sku", "category", "unit", "costPrice", "sellPrice", "stockQty", "reorderLevel", "supplierName", "createdAt", "updatedAt"]
+    },
+    "CatalogProduct": {
+      "title": "CatalogProduct",
+      "description": "Public customer-safe product listing (excludes costPrice and supplier secrets). Unavailable items remain visible with available=false.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "storeName": { "type": "string" },
+        "currencySymbol": { "type": "string" },
+        "name": { "type": "string" },
+        "sku": { "type": "string" },
+        "productType": { "type": "string" },
+        "category": { "type": "string", "enum": ["PRODUCE", "DAIRY", "BAKERY", "BEVERAGES", "PANTRY", "SNACKS", "HOUSEHOLD", "FROZEN", "PERSONAL_CARE", "ELECTRONICS", "FASHION", "OTHER"] },
+        "brand": { "type": "string" },
+        "origin": { "type": "string" },
+        "unit": { "type": "string" },
+        "sellPrice": { "type": "number" },
+        "wholesalePrice": { "type": "number" },
+        "minOrderQty": { "type": "integer" },
+        "stockQty": { "type": "integer" },
+        "available": { "type": "boolean" },
+        "imageUrl": { "type": "string" },
+        "description": { "type": "string" },
+        "specifications": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "storeName", "currencySymbol", "name", "sku", "productType", "category", "brand", "origin", "unit", "sellPrice", "wholesalePrice", "minOrderQty", "stockQty", "available", "imageUrl", "description", "specifications", "createdAt", "updatedAt"]
+    },
+    "CustomerProfile": {
+      "title": "CustomerProfile",
+      "description": "Registered customer profile with masked Fayda last-4, phone, username, delivery address, language, 2FA flag, and welcome discount tracking",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "username": { "type": "string" },
+        "fullName": { "type": "string" },
+        "phone": { "type": "string" },
+        "faydaLast4": { "type": "string" },
+        "city": { "type": "string" },
+        "subCity": { "type": "string" },
+        "woreda": { "type": "string" },
+        "houseNo": { "type": "string" },
+        "landmark": { "type": "string" },
+        "preferredLanguage": { "type": "string", "enum": ["en", "am", "ti"] },
+        "twoFactorEnabled": { "type": "boolean" },
+        "welcomeDiscountUsed": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "username", "fullName", "phone", "faydaLast4", "city", "subCity", "woreda", "houseNo", "landmark", "preferredLanguage", "twoFactorEnabled", "welcomeDiscountUsed", "createdAt", "updatedAt"]
+    },
+    "CustomerOrder": {
+      "title": "CustomerOrder",
+      "description": "Online customer purchase order with delivery address, digital payment method, and 35% first-order welcome discount",
+      "type": "object",
+      "properties": {
+        "orderNumber": { "type": "string" },
+        "customerId": { "type": "string" },
+        "customerName": { "type": "string" },
+        "customerPhone": { "type": "string" },
+        "storeOwnerId": { "type": "string" },
+        "itemsSummary": { "type": "string" },
+        "totalUnits": { "type": "integer" },
+        "subtotal": { "type": "number" },
+        "discountPercent": { "type": "number" },
+        "discountAmount": { "type": "number" },
+        "deliveryFee": { "type": "number" },
+        "totalAmount": { "type": "number" },
+        "currencySymbol": { "type": "string" },
+        "paymentMethod": { "type": "string", "enum": ["CASH", "TELEBIRR", "CBE_BIRR", "APOLLO", "MPESA_ET", "AWASH_BIRR", "AMOLE", "CHAPA", "CARD", "BANK_TRANSFER", "MOBILE_MONEY"] },
+        "paymentStatus": { "type": "string", "enum": ["PAID", "PENDING", "REFUNDED"] },
+        "paymentReference": { "type": "string" },
+        "deliveryAddress": { "type": "string" },
+        "deliveryLandmark": { "type": "string" },
+        "status": { "type": "string", "enum": ["PLACED", "CONFIRMED", "PACKING", "OUT_FOR_DELIVERY", "DELIVERED", "CANCELLED"] },
+        "notes": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["orderNumber", "customerId", "customerName", "customerPhone", "storeOwnerId", "itemsSummary", "totalUnits", "subtotal", "discountPercent", "discountAmount", "deliveryFee", "totalAmount", "currencySymbol", "paymentMethod", "paymentStatus", "paymentReference", "deliveryAddress", "deliveryLandmark", "status", "notes", "createdAt", "updatedAt"]
+    },
+    "StoreTransaction": {
+      "title": "StoreTransaction",
+      "description": "Immutable-ledger sales, incoming stock restocks, and refunds",
+      "type": "object",
+      "properties": {
+        "orderId": { "type": "string" },
+        "type": { "type": "string", "enum": ["SALE", "RESTOCK", "REFUND"] },
+        "productId": { "type": "string" },
+        "productName": { "type": "string" },
+        "quantity": { "type": "integer" },
+        "unitPrice": { "type": "number" },
+        "unitCost": { "type": "number" },
+        "subtotal": { "type": "number" },
+        "taxAmount": { "type": "number" },
+        "feeAmount": { "type": "number" },
+        "totalAmount": { "type": "number" },
+        "profitAmount": { "type": "number" },
+        "paymentMethod": { "type": "string", "enum": ["CASH", "TELEBIRR", "CBE_BIRR", "APOLLO", "MPESA_ET", "AWASH_BIRR", "AMOLE", "CHAPA", "CARD", "BANK_TRANSFER", "MOBILE_MONEY"] },
+        "paymentStatus": { "type": "string", "enum": ["PAID", "PENDING", "REFUNDED"] },
+        "paymentReference": { "type": "string" },
+        "amountTendered": { "type": "number" },
+        "changeGiven": { "type": "number" },
+        "notes": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["orderId", "type", "productId", "productName", "quantity", "unitPrice", "unitCost", "subtotal", "taxAmount", "feeAmount", "totalAmount", "profitAmount", "paymentMethod", "paymentStatus", "paymentReference", "amountTendered", "changeGiven", "notes", "createdAt", "updatedAt"]
+    },
+    "PaymentMethodConfig": {
+      "title": "PaymentMethodConfig",
+      "description": "Store payment platform configuration including fee percentages and merchant details",
+      "type": "object",
+      "properties": {
+        "code": { "type": "string", "enum": ["CASH", "TELEBIRR", "CBE_BIRR", "APOLLO", "MPESA_ET", "AWASH_BIRR", "AMOLE", "CHAPA", "CARD", "BANK_TRANSFER", "MOBILE_MONEY"] },
+        "displayName": { "type": "string" },
+        "enabled": { "type": "boolean" },
+        "feePercent": { "type": "number" },
+        "merchantAccount": { "type": "string" },
+        "instructions": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["code", "displayName", "enabled", "feePercent", "merchantAccount", "instructions", "createdAt", "updatedAt"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Append-only security and operations audit log entry",
+      "type": "object",
+      "properties": {
+        "action": { "type": "string", "enum": ["SALE", "RESTOCK", "PRODUCT_ADDED", "PRODUCT_UPDATED", "PRODUCT_DELETED", "REFUND", "PAYMENT_CONFIG", "SECURITY"] },
+        "title": { "type": "string" },
+        "details": { "type": "string" },
+        "amount": { "type": "number" },
+        "actorEmail": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["action", "title", "details", "amount", "actorEmail", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/StoreProfile" },
+      "description": "Store admin owner profile and global preferences"
+    },
+    "/users/{userId}/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Private admin product inventory items"
+    },
+    "/users/{userId}/transactions/{transactionId}": {
+      "schema": { "$ref": "#/entities/StoreTransaction" },
+      "description": "Admin sales, restocks, and refunds ledger"
+    },
+    "/users/{userId}/payment_methods/{methodId}": {
+      "schema": { "$ref": "#/entities/PaymentMethodConfig" },
+      "description": "Configured Ethiopian digital and standard payment platforms"
+    },
+    "/users/{userId}/audit_logs/{logId}": {
+      "schema": { "$ref": "#/entities/AuditLog" },
+      "description": "Tamper-evident append-only audit trail"
+    },
+    "/catalog/{productId}": {
+      "schema": { "$ref": "#/entities/CatalogProduct" },
+      "description": "Published customer storefront catalog (no costPrice or supplier secrets)"
+    },
+    "/customers/{userId}": {
+      "schema": { "$ref": "#/entities/CustomerProfile" },
+      "description": "Registered customer profile with delivery address, masked Fayda, 2FA flag, and welcome deal state"
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/CustomerOrder" },
+      "description": "Online customer orders readable by buyer and store admin only"
+    }
+  }
+}

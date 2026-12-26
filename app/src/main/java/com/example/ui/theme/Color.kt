@@ -1,0 +1,76 @@
+package com.example.ui.theme
+
+import androidx.compose.ui.graphics.Color
+
+// Primary: Deep Forest Emerald (Trust, Fresh Market, Growth)
+val EmeraldPrimary = Color(0xFF145A32)
+val EmeraldOnPrimary = Color(0xFFFFFFFF)
+val EmeraldPrimaryContainer = Color(0xFFD4F0DE)
+val EmeraldOnPrimaryContainer = Color(0xFF073119)
+val EmeraldBright = Color(0xFF21874D)
+
+// Secondary: Warm Harvest Amber (Restocks, Low Stock, Action Warmth)
+val AmberSecondary = Color(0xFFB85D14)
+val AmberOnSecondary = Color(0xFFFFFFFF)
+val AmberSecondaryContainer = Color(0xFFFDE7D2)
+val AmberOnSecondaryContainer = Color(0xFF3E1C00)
+
+// Tertiary: Slate Teal (Digital Payments, Cards, Analytics)
+val TealTertiary = Color(0xFF1B5E7A)
+val TealOnTertiary = Color(0xFFFFFFFF)
+val TealTertiaryContainer = Color(0xFFD3ECF5)
+val TealOnTertiaryContainer = Color(0xFF062A3A)
+
+// Light Surfaces (Soft Sage Parchment)
+val LightBackground = Color(0xFFF6F8F5)
+val LightOnBackground = Color(0xFF141C16)
+val LightSurface = Color(0xFFFFFFFF)
+val LightOnSurface = Color(0xFF141C16)
+val LightSurfaceVariant = Color(0xFFE7EDE5)
+val LightOnSurfaceVariant = Color(0xFF4F5E53)
+val LightOutline = Color(0xFFC5CFC2)
+val LightOutlineVariant = Color(0xFFDFE6DC)
+val LightSurfaceContainerLow = Color(0xFFFAFBF9)
+val LightSurfaceContainer = Color(0xFFF0F4EE)
+val LightSurfaceContainerHigh = Color(0xFFE9EFE7)
+
+// Semantic Status Colors
+val StatusError = Color(0xFFB42318)
+val StatusErrorContainer = Color(0xFFFEE4E2)
+val StatusOnErrorContainer = Color(0xFF55110B)
+val StatusWarning = Color(0xFFB54708)
+val StatusWarningContainer = Color(0xFFFEF0C7)
+val StatusSuccess = Color(0xFF067647)
+val StatusSuccessContainer = Color(0xFFDCFAE6)
+
+// Dark Theme Palette (Deep Pine Charcoal)
+val DarkPrimary = Color(0xFF72D696)
+val DarkOnPrimary = Color(0xFF00391B)
+val DarkPrimaryContainer = Color(0xFF0C4C28)
+val DarkOnPrimaryContainer = Color(0xFFD4F0DE)
+
+val DarkSecondary = Color(0xFFF6B274)
+val DarkOnSecondary = Color(0xFF4A2500)
+val DarkSecondaryContainer = Color(0xFF6B3800)
+val DarkOnSecondaryContainer = Color(0xFFFDE7D2)
+
+val DarkTertiary = Color(0xFF83CCE9)
+val DarkOnTertiary = Color(0xFF003548)
+val DarkTertiaryContainer = Color(0xFF004D67)
+val DarkOnTertiaryContainer = Color(0xFFD3ECF5)
+
+val DarkBackground = Color(0xFF0E1410)
+val DarkOnBackground = Color(0xFFE1E8E2)
+val DarkSurface = Color(0xFF151D17)
+val DarkOnSurface = Color(0xFFE1E8E2)
+val DarkSurfaceVariant = Color(0xFF28332B)
+val DarkOnSurfaceVariant = Color(0xFFB5C2B7)
+val DarkOutline = Color(0xFF48574C)
+val DarkOutlineVariant = Color(0xFF2E3B31)
+val DarkSurfaceContainerLow = Color(0xFF131A15)
+val DarkSurfaceContainer = Color(0xFF19221C)
+val DarkSurfaceContainerHigh = Color(0xFF212B24)
+
+val DarkError = Color(0xFFFFB4AB)
+val DarkErrorContainer = Color(0xFF7A1D16)
+val DarkOnErrorContainer = Color(0xFFFFDAD6)
